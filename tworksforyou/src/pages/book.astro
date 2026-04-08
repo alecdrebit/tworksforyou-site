@@ -1,0 +1,198 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CTA from '../components/CTA.astro';
+import { site } from '../data/site';
+
+const title = '50 Shades of Beige — The Book by Tina Varughese';
+const description = '"50 Shades of Beige: Building Bridges While Breaking Bias" is Tina Varughese\'s book on cross-cultural communication and breaking bias in the workplace.';
+
+const bookSchema = {
+  "@context": "https://schema.org",
+  "@type": "Book",
+  "name": "50 Shades of Beige: Building Bridges While Breaking Bias",
+  "author": {
+    "@type": "Person",
+    "name": "Tina Varughese",
+    "url": site.url
+  },
+  "inLanguage": "en",
+  "about": [
+    "Diversity Equity Inclusion",
+    "Cross-Cultural Communication",
+    "Unconscious Bias",
+    "Inclusive Hiring"
+  ],
+  "bookFormat": "https://schema.org/Paperback",
+  "url": `${site.url}/book/`
+};
+---
+
+<BaseLayout title={title} description={description}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(bookSchema)} />
+  </Fragment>
+
+  <article class="book-page">
+    <header class="book-hero">
+      <div class="container book-hero-inner">
+        <div class="book-text">
+          <span class="eyebrow">The Book</span>
+          <h1>50 Shades of Beige.</h1>
+          <p class="book-subtitle"><em>Building Bridges While Breaking Bias</em></p>
+          <p class="book-lede">
+            Tina Varughese&rsquo;s book on cross-cultural communication, unconscious bias, and building workplaces where everyone belongs.
+          </p>
+        </div>
+        <div class="book-visual" aria-hidden="true">
+          <div class="book-cover">
+            <span class="cover-title">50<br/>Shades<br/><em>of</em><br/>Beige</span>
+            <span class="cover-author">Tina Varughese</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="container-narrow book-body">
+      <p class="first-para">
+        <strong><em>50 Shades of Beige: Building Bridges While Breaking Bias</em> is a book by Canadian keynote speaker Tina Varughese on cross-cultural communication and breaking bias in the workplace.</strong> Drawing on her experience as an Indian-Canadian navigating cultural identity, her work training Hockey Canada on confronting racism, and research on multicultural markets, the book explores how organizations can move past well-meaning DEI statements into practices that actually build belonging.
+      </p>
+
+      <h2>What it covers</h2>
+      <p>
+        The book walks through the cultural nuances that shape workplaces, hiring, sales, and leadership &mdash; and the biases, often invisible, that get in the way. Tina uses humour and real stories to make the concepts land, then gives readers specific strategies they can use immediately.
+      </p>
+
+      <h2>Topics inside</h2>
+      <ul>
+        <li>Individualist vs collectivist cultures in hiring and negotiation</li>
+        <li>How &ldquo;culture fit&rdquo; masks affinity bias</li>
+        <li>Inclusive hiring for visible and invisible disabilities</li>
+        <li>Cross-cultural communication styles and common misreads</li>
+        <li>The privilege conversation without the defensive reaction</li>
+        <li>Practical strategies for leaders, HR teams, and sales organizations</li>
+      </ul>
+
+      <h2>Who it&rsquo;s for</h2>
+      <p>
+        Leaders, HR professionals, sales and marketing teams, educators, and anyone who works in or with culturally diverse environments &mdash; which, in most of North America, is everyone.
+      </p>
+    </section>
+  </article>
+
+  <CTA
+    heading="Bring the book to life at your event"
+    sub="Tina's signature keynote is built on the ideas in 50 Shades of Beige. Book her to share it with your team."
+  />
+</BaseLayout>
+
+<style>
+  .book-hero {
+    padding: 5rem 0;
+    background: var(--cream-deep);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .book-hero-inner {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  @media (max-width: 820px) {
+    .book-hero-inner { grid-template-columns: 1fr; gap: 3rem; }
+  }
+
+  .book-hero h1 {
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    margin-bottom: 0.5rem;
+  }
+
+  .book-subtitle {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    color: var(--terracotta);
+    margin-bottom: 1.5rem;
+  }
+
+  .book-lede {
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    max-width: 45ch;
+  }
+
+  .book-visual {
+    display: flex;
+    justify-content: center;
+  }
+
+  .book-cover {
+    width: 260px;
+    height: 380px;
+    background: var(--ink);
+    color: var(--cream);
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 12px 12px 0 var(--terracotta);
+    transform: rotate(-2deg);
+    transition: transform 0.3s ease;
+  }
+
+  .book-cover:hover {
+    transform: rotate(0deg);
+  }
+
+  .cover-title {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    line-height: 1;
+    font-weight: 400;
+  }
+
+  .cover-title em {
+    color: var(--terracotta);
+    font-style: italic;
+  }
+
+  .cover-author {
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+
+  .book-body {
+    padding: 4rem 1.5rem 6rem;
+    font-size: 1.15rem;
+    line-height: 1.75;
+    color: var(--ink-soft);
+  }
+
+  .book-body p { margin-bottom: 1.5rem; max-width: none; }
+
+  .book-body h2 { margin-top: 3rem; margin-bottom: 1rem; }
+
+  .book-body ul {
+    padding-left: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .book-body li {
+    margin-bottom: 0.75rem;
+  }
+
+  .first-para {
+    font-size: 1.3rem;
+    line-height: 1.6;
+    color: var(--ink);
+    border-top: 2px solid var(--terracotta);
+    padding-top: 2rem;
+  }
+
+  .first-para strong {
+    font-weight: 500;
+  }
+</style>

@@ -1,0 +1,137 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CTA from '../components/CTA.astro';
+import { credentials } from '../data/site';
+
+const title = 'About Tina Varughese — DEI Keynote Speaker';
+const description = 'Tina Varughese is a Canadian keynote speaker and author of 50 Shades of Beige. Learn about her background, expertise, and approach to DEI, belonging, and cross-cultural communication.';
+---
+
+<BaseLayout title={title} description={description}>
+  <article class="about">
+    <header class="about-hero container">
+      <span class="eyebrow fade-up fade-up-1">About</span>
+      <h1 class="fade-up fade-up-2">Tina Varughese.</h1>
+      <p class="about-lede fade-up fade-up-3">
+        Keynote speaker, author, and one of Canada&rsquo;s most in-demand voices on diversity, belonging, and cross-cultural communication.
+      </p>
+    </header>
+
+    <section class="container-narrow about-body">
+      <p class="first-para">
+        <strong>Tina Varughese is a Canadian keynote speaker on diversity, equity, inclusion and belonging (DEIB), cross-cultural communication, and workplace culture.</strong> Based in Calgary, Alberta, she has spoken to organizations across North America — from Hockey Canada and healthcare systems to HR conferences and incentive travel events. She is the author of <em>50 Shades of Beige: Building Bridges While Breaking Bias</em>, which is also the title of her most-booked keynote.
+      </p>
+
+      <p>
+        Tina&rsquo;s approach is what event organizers describe as &ldquo;electrifying.&rdquo; She combines humour, personal storytelling, and research-backed strategy to make complex cultural conversations feel welcome rather than confrontational. Her keynotes consistently rank among the highest-rated at the conferences she speaks at — including the HR and Leadership Conference, where <em>50 Shades of Beige</em> was the highest-rated talk of the year.
+      </p>
+
+      <h2>The work</h2>
+      <p>
+        As an Indian-Canadian who grew up navigating cultural identity, Tina brings first-person experience to questions most speakers only theorize about. Her work with Hockey Canada — where she trained more than 400 players and staff on confronting racism — was featured in the Toronto Star. She has keynoted for the Society for Incentive Travel Excellence (SITE) in Tulum, Mexico, and delivered training for healthcare, financial services, real estate, government, and sales organizations.
+      </p>
+
+      <p>
+        Her keynotes cover four core areas: cross-cultural communication, inclusive leadership, selling across cultures, and recruiting and retaining a diverse workforce. Every talk is adapted to the audience&rsquo;s industry and specific challenges — because a sales team navigating a multicultural client base needs different tools than an HR leader onboarding foreign workers.
+      </p>
+
+      <h2>The approach</h2>
+      <p>
+        What makes Tina&rsquo;s keynotes different isn&rsquo;t just the content — it&rsquo;s how she delivers it. DEI content has a reputation for putting audiences on the defensive. Tina&rsquo;s doesn&rsquo;t. She uses humour and story to open doors that lectures close. Leaders leave her talks with specific, practical strategies they can use Monday morning — not just good intentions.
+      </p>
+
+      <blockquote class="pullquote">
+        &ldquo;Her energy, humour and knowledge continue to resonate with us. I&rsquo;ve reflected on her insights and seek to be curious in conversations, knowing everyone has a story we can learn from.&rdquo;
+        <cite>— Leadership Team Member, post-event feedback</cite>
+      </blockquote>
+
+      <h2>Recognition</h2>
+      <ul class="cred-list">
+        {credentials.map(c => <li>{c}</li>)}
+      </ul>
+
+      <h2>Speaking availability</h2>
+      <p>
+        Tina speaks at conferences, corporate events, and leadership offsites across Canada, the United States, and internationally. Dates typically book 3&ndash;6 months in advance. For availability, rates, and to discuss how she can tailor a keynote to your event, <a href="/contact/">get in touch</a>.
+      </p>
+    </section>
+  </article>
+
+  <CTA
+    heading="Want Tina at your next event?"
+    sub="Tell her about your audience and goals — she'll tell you what she can bring to the stage."
+  />
+</BaseLayout>
+
+<style>
+  .about-hero {
+    padding: 5rem 0 3rem;
+    text-align: center;
+  }
+
+  .about-hero h1 {
+    font-size: clamp(3rem, 8vw, 6rem);
+    margin-bottom: 1rem;
+  }
+
+  .about-lede {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-style: italic;
+    color: var(--ink-soft);
+    max-width: 40ch;
+    margin: 0 auto;
+    line-height: 1.4;
+  }
+
+  .about-body {
+    padding: 4rem 1.5rem 6rem;
+    font-size: 1.15rem;
+    line-height: 1.75;
+    color: var(--ink-soft);
+  }
+
+  .about-body p {
+    margin-bottom: 1.5rem;
+    max-width: none;
+  }
+
+  .about-body h2 {
+    margin-top: 3.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .first-para {
+    font-size: 1.3rem;
+    line-height: 1.6;
+    color: var(--ink);
+    border-top: 2px solid var(--terracotta);
+    padding-top: 2rem;
+  }
+
+  .first-para strong {
+    font-weight: 500;
+  }
+
+  .cred-list {
+    list-style: none;
+    padding: 0;
+    border-top: 1px solid var(--rule);
+    margin: 1rem 0 2rem;
+  }
+
+  .cred-list li {
+    padding: 1rem 0 1rem 2rem;
+    border-bottom: 1px solid var(--rule);
+    position: relative;
+  }
+
+  .cred-list li::before {
+    content: '◆';
+    position: absolute;
+    left: 0;
+    color: var(--terracotta);
+    font-size: 0.75rem;
+    top: 1.3rem;
+  }
+</style>

@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CTA from '../../components/CTA.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const title = 'Insights on DEI, Belonging & Cross-Cultural Work';
+const description = 'Articles and insights from Tina Varughese on diversity, equity, inclusion, belonging, cross-cultural communication, and inclusive leadership.';
+
+const formatDate = (d: Date) => d.toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+
+<BaseLayout title={title} description={description}>
+  <header class="hero container">
+    <span class="eyebrow">Insights</span>
+    <h1>Notes on belonging,<br/>bias &amp; <em>building bridges</em>.</h1>
+    <p class="lede">
+      Essays, research, and stories from Tina's work with leaders, sales teams, and organizations navigating culture at work.
+    </p>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <ol class="post-list">
+        {posts.map(post => (
+          <li class="post-row">
+            <div class="post-meta">
+              <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+              <span class="post-cat">{post.data.category}</span>
+            </div>
+            <div class="post-body">
+              <h2><a href={`/blog/${post.slug}/`}>{post.data.title}</a></h2>
+              <p>{post.data.description}</p>
+              <a href={`/blog/${post.slug}/`} class="post-link">Read essay &rarr;</a>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <CTA />
+</BaseLayout>
+
+<style>
+  .hero { padding: 5rem 0 4rem; }
+  .hero h1 { max-width: 18ch; margin-bottom: 1.5rem; }
+  .hero h1 em { font-style: italic; color: var(--terracotta); }
+  .lede { font-size: 1.25rem; color: var(--ink-soft); max-width: 55ch; }
+
+  .post-list {
+    list-style: none;
+    padding: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .post-row {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 3rem;
+    padding: 3rem 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: start;
+  }
+
+  @media (max-width: 768px) {
+    .post-row { grid-template-columns: 1fr; gap: 1rem; padding: 2.5rem 0; }
+  }
+
+  .post-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .post-meta time {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--terracotta);
+  }
+
+  .post-cat {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    font-weight: 600;
+  }
+
+  .post-body h2 {
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    margin-bottom: 1rem;
+    max-width: 22ch;
+  }
+
+  .post-body h2 a { color: var(--ink); text-decoration: none; }
+  .post-body h2 a:hover { color: var(--terracotta); }
+
+  .post-body p {
+    color: var(--ink-soft);
+    margin-bottom: 1rem;
+    max-width: 60ch;
+  }
+
+  .post-link {
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+</style>

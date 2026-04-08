@@ -1,0 +1,140 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CTA from '../../components/CTA.astro';
+import { getCollection } from 'astro:content';
+import { site } from '../../data/site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map(post => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await post.render();
+
+const formatDate = (d: Date) => d.toLocaleDateString('en-CA', {
+  year: 'numeric', month: 'long', day: 'numeric'
+});
+
+// Article schema for each blog post - critical for GEO
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": post.data.title,
+  "description": post.data.description,
+  "datePublished": post.data.pubDate.toISOString(),
+  "dateModified": (post.data.updatedDate || post.data.pubDate).toISOString(),
+  "author": {
+    "@type": "Person",
+    "name": "Tina Varughese",
+    "url": site.url
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TWorks",
+    "logo": {
+      "@type": "ImageObject",
+      "url": `${site.url}/logo.png`
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `${site.url}/blog/${post.slug}/`
+  },
+  "articleSection": post.data.category,
+};
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  type="article"
+  publishDate={post.data.pubDate}
+  modifiedDate={post.data.updatedDate}
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+  </Fragment>
+
+  <article class="post">
+    <header class="post-hero container-narrow">
+      <a href="/blog/" class="back-link">&larr; All insights</a>
+      <span class="eyebrow">{post.data.category}</span>
+      <h1>{post.data.title}</h1>
+      <p class="post-desc">{post.data.description}</p>
+      <div class="post-meta-line">
+        <span>By <strong>Tina Varughese</strong></span>
+        <span class="dot">·</span>
+        <time datetime={post.data.pubDate.toISOString()}>
+          Published {formatDate(post.data.pubDate)}
+        </time>
+        {post.data.updatedDate && (
+          <>
+            <span class="dot">·</span>
+            <time datetime={post.data.updatedDate.toISOString()}>
+              Updated {formatDate(post.data.updatedDate)}
+            </time>
+          </>
+        )}
+      </div>
+    </header>
+
+    <div class="container-narrow post-content">
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+  </article>
+
+  <CTA heading="Bring these ideas to your team" sub="Tina turns every essay into a keynote — with humour, stories, and strategy your leaders can actually use." />
+</BaseLayout>
+
+<style>
+  .post-hero {
+    padding: 4rem 1.5rem 2.5rem;
+    border-bottom: 1px solid var(--rule);
+    text-align: center;
+  }
+
+  .back-link {
+    display: inline-block;
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+    margin-bottom: 2rem;
+  }
+
+  .post-hero h1 {
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    margin: 1rem auto 1.5rem;
+    max-width: 22ch;
+  }
+
+  .post-desc {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-style: italic;
+    color: var(--ink-soft);
+    max-width: 50ch;
+    margin: 0 auto 2rem;
+    line-height: 1.5;
+  }
+
+  .post-meta-line {
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .post-meta-line strong { color: var(--ink); }
+  .dot { color: var(--rule); }
+
+  .post-content {
+    padding: 4rem 1.5rem 6rem;
+  }
+</style>

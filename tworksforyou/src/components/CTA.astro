@@ -1,0 +1,75 @@
+---
+export interface Props {
+  heading?: string;
+  sub?: string;
+  variant?: 'default' | 'compact';
+}
+
+const {
+  heading = 'Ready to inspire your next event?',
+  sub = 'Let\'s talk about your audience, your goals, and what Tina can bring to your stage.',
+  variant = 'default',
+} = Astro.props;
+---
+
+<section class={`cta ${variant === 'compact' ? 'cta-compact' : ''}`}>
+  <div class="container">
+    <div class="cta-inner">
+      <div>
+        <h2 class="cta-heading">{heading}</h2>
+        <p class="cta-sub">{sub}</p>
+      </div>
+      <div class="cta-actions">
+        <a href="/contact/" class="btn btn-primary">Book Tina</a>
+        <a href="/keynotes/" class="btn btn-outline">Explore Keynotes</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta {
+    padding: 7rem 0;
+    background: var(--cream-deep);
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .cta-compact {
+    padding: 5rem 0;
+  }
+
+  .cta-inner {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  @media (max-width: 820px) {
+    .cta-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .cta { padding: 5rem 0; }
+  }
+
+  .cta-heading {
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-bottom: 1rem;
+    max-width: 18ch;
+  }
+
+  .cta-sub {
+    font-size: 1.1rem;
+    color: var(--ink-soft);
+    max-width: 45ch;
+  }
+
+  .cta-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 820px) {
+    .cta-actions { justify-content: flex-start; }
+  }
+</style>

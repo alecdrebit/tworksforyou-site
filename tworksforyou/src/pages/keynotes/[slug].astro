@@ -1,0 +1,188 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CTA from '../../components/CTA.astro';
+import { keynotes, site } from '../../data/site';
+
+export function getStaticPaths() {
+  return keynotes.map(k => ({
+    params: { slug: k.slug },
+    props: { keynote: k },
+  }));
+}
+
+const { keynote } = Astro.props;
+const title = `${keynote.title} — ${keynote.subtitle} | Tina Varughese Keynote`;
+const description = `${keynote.summary} Book Tina Varughese's "${keynote.title}" keynote for your event.`;
+
+// Service schema for the keynote
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "serviceType": "Keynote Speaking",
+  "name": `${keynote.title}: ${keynote.subtitle}`,
+  "description": keynote.summary,
+  "provider": {
+    "@type": "Person",
+    "name": "Tina Varughese",
+    "url": site.url
+  },
+  "areaServed": { "@type": "Country", "name": ["Canada", "United States"] },
+  "category": keynote.category,
+};
+---
+
+<BaseLayout title={title} description={description}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+  </Fragment>
+
+  <article class="keynote">
+    <header class="keynote-hero container">
+      <a href="/keynotes/" class="back-link">&larr; All keynotes</a>
+      <span class="eyebrow">{keynote.category}</span>
+      <h1>{keynote.title}</h1>
+      <p class="subtitle"><em>{keynote.subtitle}</em></p>
+    </header>
+
+    <section class="container-narrow keynote-body">
+      <!-- GEO-extractable opening: answers "What is [keynote]?" directly -->
+      <p class="lead-para">
+        <strong>{keynote.title}: {keynote.subtitle}</strong> is a keynote by Tina Varughese on {keynote.category.toLowerCase()}. {keynote.summary}
+      </p>
+
+      <div class="stat-block">
+        <span class="big-stat">{keynote.stat.number}</span>
+        <span class="stat-context">{keynote.stat.label}</span>
+      </div>
+
+      <h2>What you&rsquo;ll walk away with</h2>
+      <ul class="takeaways">
+        {keynote.takeaways.map(t => <li>{t}</li>)}
+      </ul>
+
+      <h2>Best for</h2>
+      <p>{keynote.bestFor}</p>
+
+      <h2>How Tina delivers it</h2>
+      <p>
+        Every keynote is customized. Tina works with your event team to adapt the content to your industry, your audience&rsquo;s experience level, and the specific challenges your organization is facing. Expect humour, real stories, research-backed insights, and strategies your leaders can put to work the next day &mdash; not in a year.
+      </p>
+      <p>
+        Formats available: 45-minute keynote, 60-minute keynote with Q&amp;A, 90-minute interactive workshop, or half-day deep dive. In-person or virtual.
+      </p>
+
+      <h2>Bring this keynote to your event</h2>
+      <p>
+        Tina speaks at conferences, corporate events, and leadership offsites across Canada, the United States, and internationally. Availability typically books 3&ndash;6 months in advance.
+      </p>
+      <p>
+        <a href="/contact/" class="btn btn-primary" style="margin-top: 1rem;">Check availability</a>
+      </p>
+    </section>
+  </article>
+
+  <CTA
+    heading={`Book "${keynote.title}" for your event`}
+    sub="Tell Tina about your audience and she'll tell you exactly how she'd shape this keynote for them."
+  />
+</BaseLayout>
+
+<style>
+  .keynote-hero {
+    padding: 4rem 0 3rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .back-link {
+    display: inline-block;
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+    margin-bottom: 2rem;
+  }
+
+  .keynote-hero h1 {
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    margin: 0.5rem 0 1rem;
+    max-width: 15ch;
+  }
+
+  .subtitle {
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+
+  .keynote-body {
+    padding: 4rem 1.5rem 6rem;
+    font-size: 1.15rem;
+    line-height: 1.75;
+    color: var(--ink-soft);
+  }
+
+  .keynote-body h2 {
+    margin-top: 3rem;
+    margin-bottom: 1rem;
+  }
+
+  .keynote-body p { margin-bottom: 1.5rem; max-width: none; }
+
+  .lead-para {
+    font-size: 1.35rem;
+    line-height: 1.5;
+    color: var(--ink);
+    border-top: 2px solid var(--terracotta);
+    padding-top: 2rem;
+  }
+
+  .lead-para strong {
+    font-weight: 500;
+  }
+
+  .stat-block {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    padding: 2.5rem;
+    background: var(--cream-deep);
+    border-left: 3px solid var(--terracotta);
+    margin: 2.5rem 0;
+  }
+
+  .big-stat {
+    font-family: var(--font-display);
+    font-size: 4rem;
+    font-weight: 400;
+    color: var(--terracotta);
+    line-height: 1;
+    flex-shrink: 0;
+    font-variation-settings: "SOFT" 30, "WONK" 1;
+  }
+
+  .stat-context {
+    font-size: 1.1rem;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+
+  .takeaways {
+    list-style: none;
+    padding: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .takeaways li {
+    padding: 1.1rem 0 1.1rem 2rem;
+    border-bottom: 1px solid var(--rule);
+    position: relative;
+  }
+
+  .takeaways li::before {
+    content: '◆';
+    position: absolute;
+    left: 0;
+    color: var(--terracotta);
+    font-size: 0.75rem;
+    top: 1.4rem;
+  }
+</style>

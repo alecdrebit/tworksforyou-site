@@ -1,0 +1,167 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CTA from '../../components/CTA.astro';
+import { keynotes } from '../../data/site';
+
+const title = 'Keynote Topics — Tina Varughese';
+const description = 'Explore Tina Varughese\'s keynote topics on DEI, inclusive leadership, cross-cultural communication, selling across cultures, and recruiting a global workforce.';
+---
+
+<BaseLayout title={title} description={description}>
+  <header class="hero container">
+    <span class="eyebrow">Keynotes</span>
+    <h1>Four talks.<br/>One throughline: <em>belonging.</em></h1>
+    <p class="lede">
+      Each keynote is built to be adapted to your audience and industry. Pick the angle that fits your event — Tina will shape the rest.
+    </p>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <ol class="keynote-list">
+        {keynotes.map((k, i) => (
+          <li class="keynote-row">
+            <div class="keynote-meta">
+              <span class="row-number">{String(i + 1).padStart(2, '0')}</span>
+              <span class="row-category">{k.category}</span>
+            </div>
+            <div class="keynote-content">
+              <h2><a href={`/keynotes/${k.slug}/`}>{k.title}</a></h2>
+              <p class="row-subtitle"><em>{k.subtitle}</em></p>
+              <p class="row-summary">{k.summary}</p>
+              <a href={`/keynotes/${k.slug}/`} class="row-link">Read the full outline &rarr;</a>
+            </div>
+            <div class="keynote-stat">
+              <span class="stat-number">{k.stat.number}</span>
+              <span class="stat-label">{k.stat.label}</span>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <CTA />
+</BaseLayout>
+
+<style>
+  .hero {
+    padding: 5rem 0 4rem;
+  }
+
+  .hero h1 {
+    max-width: 16ch;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--terracotta);
+  }
+
+  .lede {
+    font-size: 1.25rem;
+    color: var(--ink-soft);
+    max-width: 50ch;
+  }
+
+  .keynote-list {
+    list-style: none;
+    padding: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .keynote-row {
+    display: grid;
+    grid-template-columns: 180px 1fr 220px;
+    gap: 3rem;
+    padding: 3.5rem 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: start;
+  }
+
+  @media (max-width: 900px) {
+    .keynote-row {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      padding: 2.5rem 0;
+    }
+  }
+
+  .keynote-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .row-number {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    font-style: italic;
+    color: var(--terracotta);
+    line-height: 1;
+  }
+
+  .row-category {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    font-weight: 600;
+  }
+
+  .keynote-content h2 {
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    margin-bottom: 0.25rem;
+  }
+
+  .keynote-content h2 a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .keynote-content h2 a:hover {
+    color: var(--terracotta);
+  }
+
+  .row-subtitle {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    margin-bottom: 1rem;
+  }
+
+  .row-summary {
+    color: var(--ink-soft);
+    margin-bottom: 1.25rem;
+    max-width: 55ch;
+  }
+
+  .row-link {
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+
+  .keynote-stat {
+    background: var(--cream-deep);
+    padding: 1.5rem;
+    border-left: 2px solid var(--terracotta);
+  }
+
+  .stat-number {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 2.75rem;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .stat-label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+    line-height: 1.4;
+  }
+</style>
